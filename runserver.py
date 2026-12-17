@@ -14,9 +14,10 @@ __maintainer__ = "Sebastian Wolf"
 __email__ = "sebastian@mail-wolf.de"
 __status__ = "Production"
 
-from os import environ
-from FlaskWebProject1 import app
 import logging
+from os import environ
+
+from FlaskWebProject1 import app
 
 if __name__ == '__main__':
     HOST = environ.get('SERVER_HOST', 'localhost')
@@ -24,11 +25,12 @@ if __name__ == '__main__':
         PORT = int(environ.get('SERVER_PORT', '5555'))
     except ValueError:
         PORT = 5555
-    import logging
-
 
     handler = logging.FileHandler('app.log')  # errors logged to this file
-    handler.setLevel(logging.WARN) # only log errors and above
-    app.debug = True
+    handler.setLevel(logging.WARN)  # only log errors and above
     app.logger.addHandler(handler)
-    app.run(HOST, PORT, debug=True)
+
+    # The Werkzeug debugger allows remote code execution. It is off unless
+    # FLASK_DEBUG=1 is set, which is for local development only.
+    DEBUG = environ.get('FLASK_DEBUG', '0') == '1'
+    app.run(HOST, PORT, debug=DEBUG)

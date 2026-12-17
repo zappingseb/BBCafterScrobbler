@@ -34,3 +34,15 @@ coverage.xml
 
 # Django stuff:
 *.log
+
+# Virtual environments
+env/
+venv/
+.venv/
+
+# Local secrets and logs
+lastfm_secrets.yaml
+test_pylast.yaml
+.env
+app.log
+.pytest_cache/

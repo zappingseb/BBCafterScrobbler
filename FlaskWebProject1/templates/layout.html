@@ -6,10 +6,9 @@
     <title>{{ title }} The BBC Radio After Scrobbler</title>
     <link rel="stylesheet" type="text/css" href="/static/content/bootstrap.min.css" />
     <link rel="stylesheet" type="text/css" href="/static/content/site.css" />
-    <script src="/static/scripts/modernizr-2.6.2.js"></script>
     <link rel="stylesheet" type="text/css" href="/static/scripts/jquery-ui.min.css">
     <link rel="stylesheet" type="text/css" href="/static/content/dd.css">
-	<script src="/static/scripts/jquery-1.10.2.min.js"></script>
+	<script src="/static/scripts/jquery-3.7.1.min.js"></script>
 	<script src="/static/scripts/jquery-ui.min.js"></script>
     <script src="/static/scripts/jquery.dd.min.js"></script>
 	<script>
@@ -20,11 +19,11 @@
     try {
         $("body select").msDropDown();
     } catch(e) {
-        alert(e.message);
+        console.error(e.message);
     }
     });
     {% if set_tab %}
-       $(function(){ window.location.hash = {{ set_tab }}; });
+       $(function(){ window.location.hash = {{ set_tab|tojson }}; });
     {%endif%}
 	</script>
     <link rel="icon" href="static/images/favicon.ico" />
@@ -43,8 +42,8 @@
             </div>
             <div class="navbar-collapse collapse">
                 <ul class="nav navbar-nav">
-                    <li><a href="https://github.com/zappingseb/FlaskAzure" target="new">github</a></li>
-                    <li><a href="http://about.mail-wolf.de" target="new">About the author</a></li>
+                    <li><a href="https://github.com/zappingseb/BBCafterScrobbler" target="_blank" rel="noopener noreferrer">github</a></li>
+                    <li><a href="http://about.mail-wolf.de" target="_blank" rel="noopener noreferrer">About the author</a></li>
                 </ul>
             </div>
         </div>
@@ -59,8 +58,7 @@
         </footer>
     </div>
 
-    <script src="/static/scripts/bootstrap.js"></script>
-    <script src="/static/scripts/respond.js"></script>
+    <script src="/static/scripts/bootstrap.min.js"></script>
     {% block scripts %}{% endblock %}
 
 </body>

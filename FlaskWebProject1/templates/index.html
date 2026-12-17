@@ -19,14 +19,15 @@
     <p>
         <form name="logout" method="post" action="">
 
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" value="logout" id="logout" name="logout">
         <button class="btn btn-danger" type="submit">logout</button>
-        <a href="http://www.last.fm/">You're logged in</a>
+        <a href="https://www.last.fm/">You're logged in</a>
         </form>
     </p>
 
     {% else %}
-    <p><a href="http://www.last.fm/api/auth/?api_key=bf4ad92d8618e0d0c0913fc214a5dab6&cb=http://myfirstflask.azurewebsites.net/"
+    <p><a href="{{ login_url }}"
           class="btn btn-danger" role="button">Login to last.fm</a>
     </p>
     {% endif %}
@@ -49,7 +50,7 @@
         </p>
         <p>
            Before you can start here you have to <a
-                href="http://www.last.fm/api/auth/?api_key=bf4ad92d8618e0d0c0913fc214a5dab6&cb=http://myfirstflask.azurewebsites.net/">login</a> at last.fm. This
+                href="{{ login_url }}">login</a> at last.fm. This
             enables scrobbling tracks later on.
         </p>
             </div>
@@ -71,7 +72,7 @@
                 {% endif %}
                 </p><p>Date Month/Day/Year:</p>
                 {{ form.hidden_tag() }}
-                {{ form.dt(class="dtpick") }}
+                {{ form.dt(class="dtpick", type="text") }}
                 {% if form.dt.errors %}
                     <ul class="validation-summary-errors">{% for error in form.dt.errors %}<li>{{ error }}</li>{% endfor %}</ul>
                 {% endif %}
@@ -83,10 +84,11 @@
             {% if episodes %}
             Select your specific show:<br/>
             <form name="webi" id="webi" method="post" action="">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <input type="hidden" name="hiddentype" id="hiddentype" value="{{ hiddendata }}">
                 <select name="webmenu" id="webmenu" size="{{text.__len__()}}">
                {% for i in range(episodes.__len__()) %}
-                    <option value="{{i}}" data-image="http://ichef.bbci.co.uk/images/ic/32x32/{{ episodes[i][0] }}.jpg">{{episodes[i][1]}}</option>
+                    <option value="{{i}}" data-image="https://ichef.bbci.co.uk/images/ic/32x32/{{ episodes[i][0] }}.jpg">{{episodes[i][1]}}</option>
                {% endfor %}
                 </select>
                 <button type="submit">GoforIt!</button>
@@ -111,6 +113,7 @@
         <p>
             Select your songs to scrobble:<br/>
             <form name="songlist" id="songlist" method="post" action="">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <input type="hidden" name="hiddensongs" id="hiddensongs"
                        value="{{ songlist_hidden_data }}">
                 <select multiple name="songs" id="songs"
@@ -146,7 +149,7 @@
             on tune.
 
             <br/>Additinally you can scrobble just a simple playlist from
-            a text parser which is pretty helpful for most <a href="http://mixcloud.com">Mixcloud</a> episodes.
+            a text parser which is pretty helpful for most <a href="https://www.mixcloud.com">Mixcloud</a> episodes.
         </p>
         {% endif %}
     </div>
@@ -162,7 +165,7 @@
             a playlist and this I want to parse and scrobble.
         <br/>
            Before you can start here you have to <a
-                href="http://www.last.fm/api/auth/?api_key=bf4ad92d8618e0d0c0913fc214a5dab6&cb=http://myfirstflask.azurewebsites.net/">login</a> at last.fm. This
+                href="{{ login_url }}">login</a> at last.fm. This
             enables scrobbling tracks later on.
         </p>
         <p>
@@ -183,6 +186,7 @@
         </p>
         </div>
         <form name="TextList" method="post" action="">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <p>
                     Split by lines?: <input type="checkbox" id="hackbox" name="hackbox" value=True
                                             {% if hackbox %}{{ hackbox }}{% endif %}><br/><br/>
@@ -200,16 +204,12 @@
 var sc_project=11278086;
 var sc_invisible=1;
 var sc_security="0cd1eb3c";
-var scJsHost = (("https:" == document.location.protocol) ?
-"https://secure." : "http://www.");
-document.write("<sc"+"ript type='text/javascript' src='" +
-scJsHost+
-"statcounter.com/counter/counter.js'></"+"script>");
 </script>
+<script type="text/javascript" src="https://secure.statcounter.com/counter/counter.js" async></script>
 <noscript><div class="statcounter"><a title="hit counter"
-href="http://statcounter.com/" target="_blank"><img
+href="https://statcounter.com/" target="_blank" rel="noopener noreferrer"><img
 class="statcounter"
-src="//c.statcounter.com/11278086/0/0cd1eb3c/1/" alt="hit
+src="https://c.statcounter.com/11278086/0/0cd1eb3c/1/" alt="hit
 counter"></a></div></noscript>
 <!-- End of StatCounter Code for Default Guide -->
 {% endblock %}
